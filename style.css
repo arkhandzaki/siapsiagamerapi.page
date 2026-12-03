@@ -1,0 +1,629 @@
+/* =========================================================
+   STYLE.CSS - GAYA GEOGRAFI.ORG + 10 MENU PER HALAMAN + 3D HD
+   ========================================================= */
+
+:root {
+  --bg-hero: #f5f8f7;
+  --bg-page: #ffffff;
+  --text-dark: #0f292e;
+  --text-muted: #526468;
+  --terracotta: #b85028;
+  --terracotta-hover: #9a3f1d;
+  --terracotta-soft: #fdf2ee;
+  --footer-bg: #13293d;
+  --border: #e3e9e8;
+  --shadow-soft: 0 10px 28px rgba(15, 41, 46, 0.06);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-dark);
+  background: var(--bg-page);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+.main-wrapper { flex: 1; }
+
+/* ATURAN TAMPILAN PER HALAMAN */
+.page-section { display: none; animation: fadePage 0.22s ease-out; }
+.page-section.active { display: block; }
+@keyframes fadePage { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+.page-pad { padding: 38px 22px 58px; }
+
+/* =========================================================
+   TOP NAVBAR + STRIP 10 MENU
+   ========================================================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(15, 41, 46, 0.04);
+}
+
+.nav-top-row {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.brand-emblem {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #16a34a, #0d9488);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+}
+
+.brand-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #065f46;
+  line-height: 1.1;
+}
+.brand-title span { color: var(--terracotta); font-weight: 700; }
+.brand-sub { font-size: 0.56rem; font-weight: 700; color: var(--text-muted); letter-spacing: 0.06em; }
+
+.nav-tools { display: flex; align-items: center; gap: 10px; }
+
+.search-shortcut {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+.search-shortcut kbd {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.user-pill {
+  text-decoration: none;
+  background: #f1f5f9;
+  color: var(--text-dark);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 99px;
+}
+.user-pill:hover { background: #fee2e2; color: #991b1b; }
+
+.hamburger {
+  display: none;
+  background: var(--terracotta);
+  color: #ffffff;
+  border: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Strip 10 Menu Horizontal */
+.nav-menu-strip {
+  background: #fbfcfc;
+  border-top: 1px solid var(--border);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 22px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.m-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  color: var(--text-dark);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.nav-btn:hover { background: #f1f5f9; }
+.nav-btn.active {
+  background: var(--terracotta-soft);
+  border-color: #f3c6b6;
+  color: var(--terracotta);
+  font-weight: 700;
+}
+.nav-btn.active .m-num {
+  background: var(--terracotta);
+  color: #ffffff;
+}
+
+/* =========================================================
+   HERO SECTION (BERANDA + GUNUNG BERAPI 3D HD)
+   ========================================================= */
+.hero-bg {
+  background: var(--bg-hero);
+  border-bottom: 1px solid var(--border);
+  padding: 44px 0 50px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 34px;
+  align-items: center;
+}
+
+.hero-eyebrow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.eyebrow-pill {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 5px 13px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+.dot-orange { color: var(--terracotta); margin-right: 4px; }
+.eyebrow-map-btn {
+  background: #1d63b8;
+  color: #ffffff;
+  border: none;
+  padding: 5px 12px;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.hero-title {
+  font-size: 2.65rem;
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--text-dark);
+  margin-bottom: 14px;
+}
+.text-terracotta { color: var(--terracotta); }
+.hero-subtitle { font-size: 0.96rem; color: var(--text-muted); max-width: 540px; margin-bottom: 20px; }
+
+.hero-search-box {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #d7e0de;
+  border-radius: 14px;
+  padding: 6px 6px 6px 15px;
+  box-shadow: 0 10px 25px rgba(15, 41, 46, 0.05);
+  max-width: 540px;
+  margin-bottom: 14px;
+}
+.search-glass { font-size: 1rem; color: #94a3b8; margin-right: 10px; }
+.hero-search-box input { flex: 1; border: none; outline: none; font-family: inherit; font-size: 0.9rem; color: var(--text-dark); }
+
+.btn-terracotta {
+  background: var(--terracotta);
+  color: #ffffff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+  transition: background 0.18s ease;
+}
+.btn-terracotta:hover { background: var(--terracotta-hover); }
+
+.btn-outline {
+  background: #ffffff;
+  color: var(--text-dark);
+  border: 1.5px solid #cbd5e1;
+  padding: 9px 17px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-outline:hover { background: #f8fafc; }
+
+.hero-action-strip { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+.btn-dark-pill {
+  background: #13293d;
+  color: #ffffff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-terracotta-outline {
+  background: #ffffff;
+  color: var(--terracotta);
+  border: 1.5px solid var(--terracotta);
+  padding: 7px 15px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.popular-topics { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.pop-label { font-size: 0.8rem; font-weight: 600; color: var(--text-muted); }
+.pop-pill {
+  background: #ffffff;
+  border: 1px solid #d7e0de;
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.pop-pill:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+/* KANAN HERO: GUNUNG BERAPI 3D HD */
+.volcano-3d-card {
+  background: linear-gradient(160deg, #0b192c 0%, #172a45 55%, #1e293b 100%);
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0 24px 50px -12px rgba(15, 41, 46, 0.32);
+  color: #ffffff;
+}
+.v3d-topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; font-size: 0.72rem; font-weight: 700; }
+.v3d-badge-live { display: flex; align-items: center; gap: 6px; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 8px #ef4444; }
+.v3d-hint { background: rgba(255, 255, 255, 0.12); color: #cbd5e1; padding: 3px 9px; border-radius: 99px; }
+
+.v3d-viewport {
+  position: relative;
+  width: 100%;
+  height: 325px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 25%, #1e3a5f 0%, #091322 100%);
+  cursor: grab;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.v3d-viewport:active { cursor: grabbing; }
+.v3d-viewport canvas { width: 100% !important; height: 100% !important; display: block; }
+
+.v3d-tag-peak, .v3d-tag-slope {
+  position: absolute;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f8fafc;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 99px;
+}
+.v3d-tag-peak { top: 12px; left: 12px; }
+.v3d-tag-slope { bottom: 12px; right: 12px; }
+
+.v3d-controls { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.v3d-btn {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.09);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 8px 10px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.v3d-btn:hover, .v3d-btn.active { background: var(--terracotta); border-color: var(--terracotta); color: #ffffff; }
+
+/* DIREKTORI 10 MENU DI BERANDA */
+.directory-wrap { padding: 38px 22px 54px; }
+.directory-head { text-align: center; margin-bottom: 24px; }
+.directory-head h2 { font-size: 1.55rem; font-weight: 800; margin-bottom: 4px; }
+.directory-head p { color: var(--text-muted); font-size: 0.9rem; }
+
+.ten-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 14px;
+}
+
+.menu-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.18s, border-color 0.18s;
+}
+.menu-step-card:hover, .menu-step-card.active-step {
+  border-color: var(--terracotta);
+  transform: translateY(-2px);
+}
+.step-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--terracotta);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.menu-step-card h3 { font-size: 0.98rem; font-weight: 800; margin-bottom: 3px; }
+.menu-step-card p { font-size: 0.82rem; color: var(--text-muted); }
+
+/* =========================================================
+   KOMPONEN HALAMAN INTERNAL (MENU 2–10)
+   ========================================================= */
+.section-head { text-align: center; max-width: 720px; margin: 0 auto 28px; }
+.sec-kicker {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--terracotta);
+  background: var(--terracotta-soft);
+  padding: 4px 12px;
+  border-radius: 99px;
+  margin-bottom: 8px;
+}
+.section-head h2 { font-size: 1.85rem; font-weight: 800; margin-bottom: 8px; }
+.section-head p { color: var(--text-muted); font-size: 0.94rem; }
+
+.page-nav-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.dual-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+.info-box { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow-soft); }
+
+/* IDENTITAS & TUJUAN */
+.id-table { border-top: 1px solid var(--border); margin-top: 12px; }
+.id-row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.86rem; }
+.obj-stack { display: flex; flex-direction: column; gap: 10px; }
+.obj-item { background: #f8fafc; border: 1px solid var(--border); padding: 11px 14px; border-radius: 10px; font-size: 0.85rem; }
+.bloom { display: inline-block; background: var(--text-dark); color: #ffffff; font-size: 0.7rem; font-weight: 800; padding: 2px 7px; border-radius: 5px; margin-right: 6px; }
+
+/* PETA KONSEP */
+.concept-flow-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+.cf-node { background: #ffffff; border: 1px solid var(--border); padding: 7px 13px; border-radius: 99px; font-size: 0.82rem; font-weight: 700; }
+.cf-line { color: var(--terracotta); font-weight: 800; }
+
+.concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-bottom: 16px; }
+.concept-card {
+  background: #ffffff;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+}
+.concept-card:hover, .concept-card.active { border-color: var(--terracotta); background: var(--terracotta-soft); }
+.c-num { font-size: 0.75rem; font-weight: 800; color: var(--terracotta); }
+.concept-card h3 { font-size: 1rem; margin: 4px 0; }
+.concept-card p { font-size: 0.83rem; color: var(--text-muted); }
+.concept-detail { background: #f8fafc; border: 1px solid var(--border); border-left: 5px solid var(--terracotta); padding: 16px 20px; border-radius: 10px; font-size: 0.92rem; }
+
+/* MATERI & SLIDE */
+.module-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.mod-card { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; cursor: pointer; box-shadow: var(--shadow-soft); }
+.mod-card:hover { border-color: var(--terracotta); transform: translateY(-2px); }
+.mod-tag { font-size: 0.72rem; font-weight: 800; color: var(--terracotta); background: var(--terracotta-soft); padding: 3px 9px; border-radius: 6px; }
+.mod-card h3 { font-size: 1.04rem; margin: 10px 0 6px; }
+.mod-card p { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 12px; }
+.mod-link { font-size: 0.82rem; font-weight: 700; color: var(--terracotta); }
+
+.slide-box { background: #ffffff; border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: var(--shadow-soft); }
+.slide-head { display: flex; justify-content: space-between; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px; font-weight: 700; font-size: 0.86rem; }
+.slide-body h3 { font-size: 1.25rem; color: var(--terracotta); margin-bottom: 8px; }
+.slide-body ul { padding-left: 20px; margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+.slide-foot { display: flex; justify-content: space-between; margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--border); }
+
+/* MULTIMEDIA */
+.audio-banner {
+  background: var(--terracotta-soft);
+  border: 1px solid #f5d0c5;
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.audio-info { display: flex; align-items: center; gap: 14px; }
+.wave-bars { display: flex; align-items: center; gap: 3px; height: 24px; }
+.wave-bars span { width: 4px; height: 10px; background: var(--terracotta); border-radius: 99px; }
+.wave-bars.playing span { animation: waveAnim 0.65s infinite alternate; }
+@keyframes waveAnim { from { height: 6px; } to { height: 24px; } }
+.audio-ctrls { display: flex; gap: 8px; }
+.transcript-panel { background: #f8fafc; border: 1px solid var(--border); padding: 14px 16px; border-radius: 10px; font-size: 0.86rem; margin: 10px 0 22px; }
+
+.flow-4 { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 10px; align-items: center; margin-top: 14px; }
+.f-step { background: #f8fafc; border: 1px solid var(--border); padding: 14px; border-radius: 10px; text-align: center; }
+.f-badge { width: 28px; height: 28px; border-radius: 50%; color: #ffffff; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
+.b1 { background: #334155; } .b2 { background: #dc2626; } .b3 { background: #0284c7; } .b4 { background: #d97706; }
+.f-arrow { font-weight: 800; color: var(--text-muted); }
+
+.video-sim-box {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 24px 18px;
+  text-align: center;
+}
+.vsim-icon { font-size: 2rem; display: block; margin-bottom: 6px; }
+.vsim-screen p { font-size: 0.8rem; color: #cbd5e1; margin-top: 4px; }
+.vr-links-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.lvl-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; font-size: 0.85rem; }
+.lvl-row { padding: 10px 12px; border-radius: 8px; }
+.lv1 { background: #dcfce7; border-left: 4px solid #16a34a; }
+.lv2 { background: #fef9c3; border-left: 4px solid #eab308; }
+.lv3 { background: #ffedd5; border-left: 4px solid #f97316; }
+.lv4 { background: #fee2e2; border-left: 4px solid #dc2626; }
+
+/* EKSPLORASI GEOSPASIAL */
+.webgis-layout { display: grid; grid-template-columns: 290px 1fr; gap: 20px; }
+.gis-panel, .gis-canvas-wrap { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: var(--shadow-soft); }
+.layer-row { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; margin: 10px 0; cursor: pointer; }
+.swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.s-krb3 { background: #dc2626; } .s-krb2 { background: #fb923c; } .s-river { background: #0284c7; } .s-shelter { background: #16a34a; }
+.zoom-controls { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 0.82rem; font-weight: 700; }
+.btn-zoom { background: #f1f5f9; border: 1px solid #cbd5e1; padding: 4px 9px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+.inspector-card { margin-top: 14px; background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--terracotta); padding: 12px; border-radius: 8px; font-size: 0.84rem; }
+.insp-tag { font-size: 0.7rem; font-weight: 800; color: var(--terracotta); text-transform: uppercase; }
+.gis-canvas-top { display: flex; justify-content: space-between; flex-wrap: wrap; font-size: 0.8rem; margin-bottom: 10px; }
+.svg-frame { overflow: hidden; border: 1px solid #cbd5e1; border-radius: 10px; }
+.krb-svg { width: 100%; height: auto; display: block; transition: transform 0.25s ease; }
+.clickable { cursor: pointer; }
+.caption-note { font-size: 0.76rem; color: var(--text-muted); margin-top: 8px; font-style: italic; }
+
+/* AKTIVITAS / INVESTIGASI */
+.cases-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+.case-card { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: var(--shadow-soft); }
+.case-badge { font-size: 0.72rem; font-weight: 800; background: #f1f5f9; padding: 3px 9px; border-radius: 6px; }
+.case-card h3 { font-size: 1.02rem; margin: 10px 0 6px; }
+.case-card p { font-size: 0.86rem; color: var(--text-muted); margin-bottom: 12px; }
+.select-input, .arg-textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.86rem; }
+.select-input { margin-bottom: 10px; }
+.case-fb { margin-top: 12px; background: #f8fafc; border-left: 4px solid var(--terracotta); padding: 12px; border-radius: 8px; font-size: 0.85rem; }
+.hidden { display: none; }
+
+/* EVALUASI & REFERENSI & PROFIL */
+.quiz-item { background: #ffffff; border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 14px; box-shadow: var(--shadow-soft); }
+.quiz-opt { display: block; margin-top: 8px; padding: 7px 10px; border-radius: 7px; font-size: 0.9rem; cursor: pointer; }
+.quiz-opt:hover { background: #f1f5f9; }
+.quiz-btns { display: flex; gap: 10px; }
+.quiz-result { margin-top: 16px; background: #ffffff; border: 1px solid var(--border); border-left: 5px solid var(--terracotta); border-radius: 12px; padding: 18px; }
+.cert-banner { margin-top: 12px; padding: 14px; background: #ecfdf5; border: 1.5px solid #10b981; border-radius: 10px; color: #065f46; }
+.bag-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-top: 12px; font-size: 0.88rem; }
+.form-field { margin-bottom: 12px; }
+.form-field label { display: block; font-size: 0.84rem; font-weight: 700; margin-bottom: 5px; }
+
+/* =========================================================
+   FOOTER GELAP 4 KOLOM (GAYA GEOGRAFI.ORG)
+   ========================================================= */
+.site-footer { background: var(--footer-bg); color: #cbd5e1; padding-top: 46px; }
+.footer-grid { display: grid; grid-template-columns: 1.35fr 1fr 1fr 1.1fr; gap: 28px; padding-bottom: 34px; font-size: 0.85rem; }
+.footer-logo-card { display: inline-flex; align-items: center; gap: 10px; background: #ffffff; padding: 10px 16px; border-radius: 14px; margin-bottom: 14px; }
+.footer-col-brand p { color: #cbd5e1; line-height: 1.65; margin-bottom: 14px; }
+.footer-map-pill { background: #1d63b8; color: #ffffff; border: none; padding: 7px 14px; border-radius: 8px; font-family: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+.site-footer h4 { color: #ffffff; font-size: 0.86rem; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 14px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.footer-links button { background: none; border: none; color: #cbd5e1; font-family: inherit; font-size: 0.84rem; cursor: pointer; text-align: left; }
+.footer-links button:hover { color: #ffffff; text-decoration: underline; }
+.footer-sub-form { display: flex; gap: 6px; margin-top: 12px; }
+.footer-sub-form input { flex: 1; padding: 9px 12px; border-radius: 99px; border: none; font-family: inherit; font-size: 0.82rem; }
+.footer-sub-form button { background: var(--terracotta); color: #ffffff; border: none; padding: 9px 16px; border-radius: 99px; font-family: inherit; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); text-align: center; padding: 18px; font-size: 0.78rem; color: #94a3b8; }
+
+@media (max-width: 980px) {
+  .hamburger { display: inline-block; }
+  .nav-menu-strip { display: none; }
+  .nav-menu-strip.open { display: block; }
+  .nav-links { flex-direction: column; align-items: stretch; }
+  .hero-grid, .webgis-layout, .footer-grid { grid-template-columns: 1fr; }
+  .hero-title { font-size: 2.1rem; }
+  .flow-4 { grid-template-columns: 1fr; }
+  .f-arrow { transform: rotate(90deg); text-align: center; }
+}

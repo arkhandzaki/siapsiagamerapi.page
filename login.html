@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Siap Siaga Merapi | WebGIS Geografi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(135deg, #dc2626 0%, #991b1b 55%, #1e1b2e 100%);
+    }
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 36px 32px 32px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+      animation: fadeScale 0.25s ease-out;
+    }
+    @keyframes fadeScale {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .logo-wrap {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #991b1b, #dc2626);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(220, 38, 38, 0.3);
+    }
+    .card-header { text-align: center; margin-bottom: 26px; }
+    .card-header h1 { font-size: 1.38rem; font-weight: 800; color: #0f172a; margin-bottom: 4px; }
+    .card-header p { font-size: 0.78rem; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 0.85rem; font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+    .input-wrapper { position: relative; }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      background-color: #eef2f6;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: #0f172a;
+      transition: all 0.2s ease;
+    }
+    .form-control:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #dc2626;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
+    }
+    .toggle-pass {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .btn-submit {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 16px;
+      background-color: #dc2626;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+    .btn-submit:hover { background-color: #b91c1c; }
+    .alert-box {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .alert-success { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .card-footer { margin-top: 18px; text-align: center; font-size: 0.84rem; color: #64748b; }
+    .card-footer button {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .card-footer button:hover { text-decoration: underline; }
+    .demo-hint {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #e2e8f0;
+      text-align: center;
+      font-size: 0.76rem;
+      color: #64748b;
+    }
+    .demo-hint code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; color: #0f172a; font-weight: 700; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <div class="logo-wrap" aria-hidden="true">
+      <svg width="42" height="42" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="21" stroke="rgba(255,255,255,0.35)" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <circle cx="24" cy="11" r="3" fill="#fde047"/>
+        <circle cx="28" cy="8" r="2.2" fill="#fed7aa"/>
+        <path d="M8 36L20 16H28L40 36H8Z" fill="#ffffff"/>
+        <path d="M20 16L24 23L28 16H20Z" fill="#f97316"/>
+        <path d="M16 36L22 25L25 30L29 24L33 36H16Z" fill="#fee2e2"/>
+      </svg>
+    </div>
+
+    <div class="card-header">
+      <h1>Siap Siaga Merapi</h1>
+      <p id="form-subtitle">Website Pembelajaran Geografi </p>
+    </div>
+
+    <div id="alert-box" class="alert-box"></div>
+
+    <!-- FORM LOGIN -->
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="login-username">Username</label>
+        <input type="text" id="login-username" class="form-control" placeholder="Masukkan username" required />
+      </div>
+
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <div class="input-wrapper">
+          <input type="password" id="login-password" class="form-control" placeholder="Masukkan password" required />
+          <button type="button" class="toggle-pass" onclick="togglePassword('login-password', this)">Lihat</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Masuk Ke Sistem</button>
+
+      <div class="card-footer">
+        Belum punya akun? <button type="button" onclick="switchMode('register')">Daftar Akun Baru</button>
+      </div>
+
+      <div class="demo-hint">
+        Akun uji coba: <code>siswa</code> · Sandi: <code>merapi123</code>
+      </div>
+    </form>
+
+    <!-- FORM DAFTAR AKUN BARU -->
+    <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+      <div class="form-group">
+        <label for="reg-fullname">Nama Lengkap</label>
+        <input type="text" id="reg-fullname" class="form-control" placeholder="Masukkan nama lengkap" required />
+      </div>
+
+      <div class="form-group">
+        <label for="reg-username">Username Baru</label>
+        <input type="text" id="reg-username" class="form-control" placeholder="Buat username" required />
+      </div>
+
+      <div class="form-group">
+        <label for="reg-password">Password Baru</label>
+        <div class="input-wrapper">
+          <input type="password" id="reg-password" class="form-control" placeholder="Buat password (min. 4 karakter)" minlength="4" required />
+          <button type="button" class="toggle-pass" onclick="togglePassword('reg-password', this)">Lihat</button>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit">Daftar Akun Baru</button>
+
+      <div class="card-footer">
+        Sudah punya akun? <button type="button" onclick="switchMode('login')">Masuk Ke Sistem</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const defaultAccounts = [
+      { fullname: 'marsa', username: 'marsa', kelas: 'XI IPS · Geografi', password: 'merapi123' },
+      { fullname: 'Peserta Didik Geografi', username: 'siswa', kelas: 'XI · Fase F', password: 'merapi123' }
+    ];
+
+    function getAccounts() {
+      const saved = localStorage.getItem('merapi_accounts');
+      if (!saved) {
+        localStorage.setItem('merapi_accounts', JSON.stringify(defaultAccounts));
+        return defaultAccounts;
+      }
+      return JSON.parse(saved);
+    }
+
+    function showAlert(message, type) {
+      const box = document.getElementById('alert-box');
+      box.textContent = message;
+      box.className = `alert-box ${type === 'error' ? 'alert-error' : 'alert-success'}`;
+      box.style.display = 'block';
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Sembunyi';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'Lihat';
+      }
+    }
+
+    function switchMode(mode) {
+      document.getElementById('alert-box').style.display = 'none';
+      const isReg = mode === 'register';
+      document.getElementById('login-form').classList.toggle('hidden', isReg);
+      document.getElementById('register-form').classList.toggle('hidden', !isReg);
+      document.getElementById('form-subtitle').textContent = isReg
+        ? 'Pendaftaran Akun Pembelajaran'
+        : 'Website Pembelajaran Geografi';
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      const accounts = getAccounts();
+
+      const found = accounts.find(
+        acc => acc.username.toLowerCase() === username.toLowerCase() && acc.password === password
+      );
+
+      if (!found) {
+        showAlert('Username atau password salah. Silakan periksa kembali.', 'error');
+        return;
+      }
+
+      localStorage.setItem('merapi_active_user', JSON.stringify(found));
+      showAlert('Berhasil masuk! Mengalihkan ke Website Pembelajaran Geografi Siap Siaga Merapi...', 'success');
+      setTimeout(() => { window.location.href = 'index.html'; }, 650);
+    }
+
+    function handleRegister(event) {
+      event.preventDefault();
+      const fullname = document.getElementById('reg-fullname').value.trim();
+      const username = document.getElementById('reg-username').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const accounts = getAccounts();
+
+      if (accounts.some(acc => acc.username.toLowerCase() === username.toLowerCase())) {
+        showAlert('Username sudah digunakan. Silakan pilih username lain.', 'error');
+        return;
+      }
+
+      accounts.push({ fullname, username, kelas: 'SMA Kelas XI · Fase F', password });
+      localStorage.setItem('merapi_accounts', JSON.stringify(accounts));
+      switchMode('login');
+      document.getElementById('login-username').value = username;
+      showAlert('Akun berhasil didaftarkan! Silakan masuk ke sistem.', 'success');
+    }
+  </script>
+</body>
+</html>
